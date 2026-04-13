@@ -1,0 +1,36 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-copy">
+      <p class="eyebrow">Employee Management Portal</p>
+      <h1>Welcome back</h1>
+      <p>Log in to manage employee records, search staff, and handle CRUD actions.</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+      <label>
+        <span>Email</span>
+        <input type="email" formControlName="email" placeholder="name@example.com" />
+      </label>
+      <small *ngIf="loginForm.controls.email.touched && loginForm.controls.email.hasError('required')">Email is required.</small>
+      <small *ngIf="loginForm.controls.email.touched && loginForm.controls.email.hasError('email')">Enter a valid email.</small>
+
+      <label>
+        <span>Password</span>
+        <input type="password" formControlName="password" placeholder="Enter your password" />
+      </label>
+      <small *ngIf="loginForm.controls.password.touched && loginForm.controls.password.hasError('required')">Password is required.</small>
+      <small *ngIf="loginForm.controls.password.touched && loginForm.controls.password.hasError('minlength')">Password must be at least 6 characters.</small>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+
+    <p class="switch-link">
+      Don’t have an account?
+      <a routerLink="/signup">Create one</a>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-copy">
+      <p class="eyebrow">New User Registration</p>
+      <h1>Create account</h1>
+      <p>Register to access the employee dashboard and manage company records.</p>
+    </div>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" novalidate>
+      <label>
+        <span>Username</span>
+        <input type="text" formControlName="username" placeholder="Choose a username" />
+      </label>
+      <small *ngIf="signupForm.controls.username.touched && signupForm.controls.username.hasError('required')">Username is required.</small>
+      <small *ngIf="signupForm.controls.username.touched && signupForm.controls.username.hasError('minlength')">Username must be at least 3 characters.</small>
+
+      <label>
+        <span>Email</span>
+        <input type="email" formControlName="email" placeholder="name@example.com" />
+      </label>
+      <small *ngIf="signupForm.controls.email.touched && signupForm.controls.email.hasError('required')">Email is required.</small>
+      <small *ngIf="signupForm.controls.email.touched && signupForm.controls.email.hasError('email')">Enter a valid email.</small>
+
+      <label>
+        <span>Password</span>
+        <input type="password" formControlName="password" placeholder="Minimum 6 characters" />
+      </label>
+      <small *ngIf="signupForm.controls.password.touched && signupForm.controls.password.hasError('required')">Password is required.</small>
+      <small *ngIf="signupForm.controls.password.touched && signupForm.controls.password.hasError('minlength')">Password must be at least 6 characters.</small>
+
+      <label>
+        <span>Confirm password</span>
+        <input type="password" formControlName="confirmPassword" placeholder="Re-enter your password" />
+      </label>
+      <small *ngIf="signupForm.controls.confirmPassword.touched && signupForm.controls.confirmPassword.hasError('required')">Please confirm your password.</small>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Creating account...' : 'Sign up' }}
+      </button>
+    </form>
+
+    <p class="switch-link">
+      Already registered?
+      <a routerLink="/login">Go to login</a>
+    </p>
+  </div>
+</div>

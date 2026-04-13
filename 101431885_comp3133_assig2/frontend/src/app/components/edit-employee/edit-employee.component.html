@@ -1,0 +1,38 @@
+<div class="form-page">
+  <div class="form-card">
+    <div class="card-header">
+      <div>
+        <p class="eyebrow">Employee Management</p>
+        <h1>Edit Employee</h1>
+      </div>
+      <a routerLink="/employees">Back to list</a>
+    </div>
+
+    <p *ngIf="isLoading">Loading employee...</p>
+
+    <form *ngIf="!isLoading" [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="employee-form">
+      <label><span>First name</span><input type="text" formControlName="first_name" /></label>
+      <label><span>Last name</span><input type="text" formControlName="last_name" /></label>
+      <label><span>Email</span><input type="email" formControlName="email" /></label>
+      <label>
+        <span>Gender</span>
+        <select formControlName="gender">
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label><span>Department</span><input type="text" formControlName="department" /></label>
+      <label><span>Position</span><input type="text" formControlName="designation" /></label>
+      <label><span>Salary</span><input type="number" formControlName="salary" /></label>
+      <label><span>Date of joining</span><input type="date" formControlName="date_of_joining" /></label>
+      <label class="full-width"><span>Profile photo URL</span><input type="text" formControlName="employee_photo" /></label>
+
+      <p class="error full-width" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <div class="form-actions full-width">
+        <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Updating...' : 'Update Employee' }}</button>
+      </div>
+    </form>
+  </div>
+</div>

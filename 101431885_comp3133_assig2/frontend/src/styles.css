@@ -1,0 +1,231 @@
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+.auth-page,
+.form-page,
+.details-page,
+.dashboard-page {
+  min-height: 100vh;
+  padding: 32px 20px;
+}
+
+.auth-page,
+.form-page,
+.details-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card,
+.form-card,
+.details-card,
+.table-card {
+  width: min(100%, 960px);
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+.auth-card,
+.form-card,
+.details-card {
+  padding: 32px;
+}
+
+.auth-copy,
+.card-header,
+.topbar {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #2563eb;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1, h2, p {
+  margin-top: 0;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fff;
+}
+
+button,
+.primary-link,
+.secondary-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button,
+.primary-link {
+  background: #2563eb;
+  color: #fff;
+}
+
+.secondary-btn {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+small {
+  color: #dc2626;
+}
+
+.error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.switch-link {
+  margin-top: 12px;
+}
+
+.switch-link a,
+.card-header a,
+.actions a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.employee-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dashboard-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.topbar,
+.toolbar,
+.card-header,
+.topbar-actions,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toolbar {
+  margin-bottom: 20px;
+}
+
+.toolbar input {
+  max-width: 420px;
+}
+
+.table-card {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+th {
+  background: #eff6ff;
+}
+
+.actions button {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 8px 10px;
+}
+
+.empty-state {
+  text-align: center;
+  color: #6b7280;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.profile-photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #e5e7eb;
+}
+
+@media (max-width: 768px) {
+  .employee-form,
+  .details-grid,
+  .topbar,
+  .toolbar,
+  .topbar-actions,
+  .actions,
+  .card-header {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .auth-card,
+  .form-card,
+  .details-card {
+    padding: 24px;
+  }
+}

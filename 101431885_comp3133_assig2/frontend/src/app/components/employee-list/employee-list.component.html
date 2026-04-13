@@ -1,0 +1,58 @@
+<div class="dashboard-page">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Assignment 2</p>
+      <h1>Employee List</h1>
+      <p>Search by department or position, then manage employee records.</p>
+    </div>
+    <div class="topbar-actions">
+      <a routerLink="/employees/add" class="primary-link">Add Employee</a>
+      <button type="button" class="secondary-btn" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <input
+      [(ngModel)]="searchTerm"
+      type="text"
+      placeholder="Search by department or position"
+      (input)="applySearch()"
+    />
+    <button type="button" (click)="loadEmployees()">Refresh</button>
+  </section>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p *ngIf="isLoading">Loading employees...</p>
+
+  <div class="table-card" *ngIf="!isLoading">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Position</th>
+          <th>Salary</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of filteredEmployees">
+          <td>{{ employee.first_name }} {{ employee.last_name }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.department }}</td>
+          <td>{{ employee.designation }}</td>
+          <td>{{ employee.salary | currency }}</td>
+          <td class="actions">
+            <a [routerLink]="['/employees', employee.id]">View</a>
+            <a [routerLink]="['/employees', employee.id, 'edit']">Edit</a>
+            <button type="button" (click)="deleteEmployee(employee.id)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="!filteredEmployees.length">
+          <td colspan="6" class="empty-state">No employees found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

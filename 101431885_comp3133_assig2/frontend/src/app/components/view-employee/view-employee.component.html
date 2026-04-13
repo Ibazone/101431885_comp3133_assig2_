@@ -1,0 +1,27 @@
+<div class="details-page">
+  <div class="details-card">
+    <div class="card-header">
+      <div>
+        <p class="eyebrow">Employee Management</p>
+        <h1>Employee Details</h1>
+      </div>
+      <a routerLink="/employees">Back to list</a>
+    </div>
+
+    <p *ngIf="isLoading">Loading employee details...</p>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div *ngIf="employee && !isLoading" class="details-grid">
+      <img *ngIf="employee.employee_photo" [src]="employee.employee_photo" alt="Employee profile" class="profile-photo" />
+      <div>
+        <h2>{{ employee.first_name }} {{ employee.last_name }}</h2>
+        <p><strong>Email:</strong> {{ employee.email }}</p>
+        <p><strong>Gender:</strong> {{ employee.gender }}</p>
+        <p><strong>Department:</strong> {{ employee.department }}</p>
+        <p><strong>Position:</strong> {{ employee.designation }}</p>
+        <p><strong>Salary:</strong> {{ employee.salary | currency }}</p>
+        <p><strong>Date of joining:</strong> {{ employee.date_of_joining | date }}</p>
+      </div>
+    </div>
+  </div>
+</div>
